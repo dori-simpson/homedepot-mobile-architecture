@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  wiremock:
+    image: wiremock/wiremock:3.3.1
+    container_name: hd-wiremock
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./mock-server/mappings:/home/wiremock/mappings
+      - ./mock-server/__files:/home/wiremock/__files
+    command: --verbose
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.95.0
+    container_name: hd-otel-collector
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    volumes:
+      - ./telemetry/otel-config.yaml:/etc/otelcol-contrib/config.yaml
